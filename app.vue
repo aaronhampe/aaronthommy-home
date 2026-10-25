@@ -36,7 +36,10 @@ onMounted(() => {
   >
     <NuxtLayout>
       <AppHeader />
-      <CookieControl locale="de" />    <!-- Banner + Modal -->
+      <!-- Consent depends on browser cookies, not the prerendered page. -->
+      <ClientOnly>
+        <CookieControl locale="en" />
+      </ClientOnly>
       <NuxtPage />
       <AppFooter >
         <button @click="useCookieControl().openModal()" class="underline">

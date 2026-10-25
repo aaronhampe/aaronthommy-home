@@ -3,8 +3,12 @@ import { defineEventHandler, readBody, createError } from 'h3'   // falls nicht 
 
 export default defineEventHandler(async (event) => {
   /* ---------- Request-Body ---------- */
-  const body = await readBody(event)
+  const body = await readBody(event) || {}
   const { name, email, subject, message, recaptchaToken } = body
+
+  if (![name, email, subject, message, recaptchaToken].every(value => typeof value === 'string' && value.trim())) {
+    throw createError({ statusCode: 400, statusMessage: 'Pflichtfelder fehlen' })
+  }
 
   /* ---------- Server-Config ---------- */
   const {
@@ -16,6 +20,7 @@ export default defineEventHandler(async (event) => {
   /* ---------- reCAPTCHA-Verify ---------- */
   const verify = await $fetch('https://www.google.com/recaptcha/api/siteverify', {   // :contentReference[oaicite:1]{index=1}
     method: 'POST',
+    timeout: 10000,
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       secret: recaptchaSecretKey,
@@ -37,8 +42,7 @@ export default defineEventHandler(async (event) => {
     host: smtpHost,
     port: Number(smtpPort),
     secure: smtpSecure === 'true',
-    auth: { user: smtpUser, pass: smtpPass },
-    tls: { rejectUnauthorized: false }          // nur lokal
+    auth: { user: smtpUser, pass: smtpPass }
   })
 
   await transporter.sendMail({

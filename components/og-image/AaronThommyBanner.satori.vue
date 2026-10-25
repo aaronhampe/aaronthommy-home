@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="w-full h-full relative bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900">
+  <div class="w-full h-full relative" style="background: linear-gradient(135deg, #111827, #1e293b, #111827);">
     <!-- Subtle geometric background -->
     <div class="absolute inset-0 opacity-5">
       <!-- Large circle -->

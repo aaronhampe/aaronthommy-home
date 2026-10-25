@@ -1,5 +1,4 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { writeFile } from 'node:fs/promises'
 
 export default defineNuxtConfig({
 
@@ -8,21 +7,6 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
 
   ssr: process.env.NODE_ENV === 'production',
-
-  vite: {
-    define: {
-      '__VUE_PROD_DEVTOOLS__': false
-    },
-    optimizeDeps: {
-      exclude: ['@vue/devtools-kit']
-    }
-  },
-
-  nitro: {
-    externals: {
-      inline: ['@vue/devtools-kit']
-    }
-  },
 
   site: {
     url: "https://aaronthommy.com",
@@ -60,6 +44,8 @@ export default defineNuxtConfig({
 
   ogImage: {
     enabled: process.env.NODE_ENV === 'production',
+    // Social images are fixed at build time; do not expose a runtime renderer.
+    zeroRuntime: true,
     defaults: {
       component: "AaronThommyBanner",
       props: { title: "Aaron Thommy" },
@@ -135,7 +121,7 @@ export default defineNuxtConfig({
 
   vite: {
     optimizeDeps: {
-      include: ["pinia", "swiper"],
+      include: ["pinia"],
     },
     build: {
       minify: false, // Im Entwicklungsmodus nicht minifizieren
@@ -149,6 +135,12 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    prerender: {
+      crawlLinks: true,
+      // Vercel serves optimized images itself after deployment.
+      ignore: ['/_vercel/image'],
+      routes: ['/', '/about', '/offers', '/social', '/comingsoon', '/community', '/datenschutz', '/impressum', '/kontakt', '/tabs', '/old-index'],
+    },
     esbuild: {
       options: {
         target: "esnext",

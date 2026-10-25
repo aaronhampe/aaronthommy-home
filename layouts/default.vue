@@ -1,6 +1,6 @@
 <!-- /layouts/default.vue -->
 <script setup lang="ts">
-defineOgImageComponent('AaronThommyBanner', {
+defineOgImage('AaronThommyBanner', {
   title: 'aaronthommy – Guitar & Piano',
   subtitle: 'Clips · Covers · Compositions',
   filename: 'aaronthommybanner' 
