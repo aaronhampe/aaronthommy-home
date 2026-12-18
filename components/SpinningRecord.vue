@@ -1,6 +1,6 @@
 <template>
     <div class="spinning-record" :class="positionClass">
-      <img src="/img/aaronthommy-home-icon-600x600.png" alt="Vinyl Record" class="record-image" />
+      <img src="/img/record-512.webp" alt="Vinyl Record" class="record-image" />
     </div>
   </template>
   

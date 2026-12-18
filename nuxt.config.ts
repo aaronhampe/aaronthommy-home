@@ -9,7 +9,7 @@ export default defineNuxtConfig({
   ssr: process.env.NODE_ENV === 'production',
 
   site: {
-    url: "https://aaronthommy.com",
+    url: "https://www.aaronthommy.com",
     trailingSlash: false,
   },
 
@@ -53,7 +53,7 @@ export default defineNuxtConfig({
   },
 
   image: {
-    provider: "vercel",
+    provider: "ipxStatic",
     format: ["webp", "avif", "jpg"],
     screens: {
       xs: 320,
@@ -124,7 +124,7 @@ export default defineNuxtConfig({
       include: ["pinia"],
     },
     build: {
-      minify: false, // Im Entwicklungsmodus nicht minifizieren
+      minify: process.env.NODE_ENV === 'production',
       sourcemap: false,
     },
     server: {
@@ -137,8 +137,6 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      // Vercel serves optimized images itself after deployment.
-      ignore: ['/_vercel/image'],
       routes: ['/', '/about', '/offers', '/social', '/comingsoon', '/community', '/datenschutz', '/impressum', '/kontakt', '/tabs', '/old-index'],
     },
     esbuild: {

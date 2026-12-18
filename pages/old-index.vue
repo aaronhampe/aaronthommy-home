@@ -58,7 +58,7 @@
           bgColor="bg-indigo-50 dark:bg-indigo-900/30"
         >
           <div class="absolute bottom-0 right-0 opacity-30 dark:opacity-20">
-            <img src="/img/guitar-icon-200x300.png" alt="Gitarre" class="w-32 h-48" />
+            <img src="/img/guitar.webp" alt="Gitarre" class="w-32 h-48" />
           </div>
         </BaseBox>
         
@@ -83,7 +83,7 @@
         >
           <div class="absolute inset-0 overflow-hidden rounded-xl">
             <img 
-              src="/img/video-thumbnail-500x300.jpg" 
+              src="/img/video-thumbnail.webp"
               alt="Video Thumbnail" 
               class="w-full h-full object-cover opacity-30 dark:opacity-20"
             />

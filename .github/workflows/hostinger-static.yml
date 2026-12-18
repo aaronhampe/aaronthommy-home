@@ -1,0 +1,50 @@
+name: Build static site for Hostinger
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hostinger-static
+  cancel-in-progress: true
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.x'
+      - name: Generate and verify static files
+        env:
+          NUXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci --no-fund --no-audit
+          npm run generate
+          node scripts/prepare-static.mjs
+      - name: Publish only the validated output
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/master | cut -f1)" = "$GITHUB_SHA"
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/vps-static >/dev/null; then
+            git fetch --depth=1 origin refs/heads/vps-static
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          export GIT_INDEX_FILE="$RUNNER_TEMP/site.index"
+          export GIT_DIR="$GITHUB_WORKSPACE/.git"
+          cd .output/public
+          export GIT_WORK_TREE="$PWD"
+          git add -f -- .
+          tree=$(git write-tree)
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" "${parent[@]}" -m "Static $GITHUB_SHA")
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "$commit:refs/heads/vps-static"

@@ -1,6 +1,12 @@
 <template>
-  <div class="social-embed-container relative w-full bg-gray-50 dark:bg-gray-800 rounded-xl overflow-hidden">
+  <div class="social-embed-container relative h-full w-full bg-gray-50 dark:bg-gray-800 rounded-xl overflow-hidden">
     <!-- Loading Spinner -->
+    <button v-if="!activated" type="button" @click="activate"
+      class="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-900 px-6 text-white focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-blue-400">
+      <span class="grid h-16 w-16 place-items-center rounded-full border border-white/50 bg-white/10" aria-hidden="true">▶</span>
+      <span class="text-lg font-semibold">Load {{ providerName }} video</span>
+      <span class="text-sm text-slate-200">Click to connect to {{ providerName }} and load external content.</span>
+    </button>
     <div v-if="loading" class="absolute inset-0 flex items-center justify-center bg-white dark:bg-gray-800 bg-opacity-80 dark:bg-opacity-80 z-30">
       <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 dark:border-blue-400"></div>
     </div>
@@ -13,7 +19,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, computed, onBeforeUnmount } from 'vue';
+import { ref, watch, computed, onBeforeUnmount } from 'vue';
 import { useThemeStore } from '~/stores/themeStore';
 
 const props = defineProps({
@@ -27,7 +33,8 @@ const props = defineProps({
   }
 });
 
-const loading = ref(true);
+const loading = ref(false);
+const activated = ref(false);
 const embedContainer = ref(null);
 const videoIdExtracted = ref(null);
 const scriptAdded = ref(false);
@@ -289,12 +296,14 @@ const loadEmbed = () => {
 
 // Beobachten des Dark Mode Status und VideoURL
 watch([() => props.videoUrl, () => themeStore.isDark], () => {
-  loadEmbed();
+  if (activated.value) loadEmbed();
 });
 
-onMounted(() => {
+const providerName = computed(() => ({ instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok' }[platform.value]));
+function activate() {
+  activated.value = true;
   loadEmbed();
-});
+}
 
 onBeforeUnmount(() => {
   cleanupScripts();
