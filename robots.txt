@@ -1,0 +1,8 @@
+# START nuxt-robots (indexable)
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /old-index
+
+Sitemap: https://www.aaronthommy.com/sitemap.xml
+# END nuxt-robots
