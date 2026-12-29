@@ -33,7 +33,7 @@
     "@types/node": "24.19.2",
     "@types/nodemailer": "8.0.2",
     "autoprefixer": "^10.4.20",
-    "nuxt": "4.6.2",
+    "nuxt": "4.7.1",
     "nuxt-security": "^2.3.0",
     "pinia": "^3.0.3",
     "postcss": "^8.5.31",
@@ -44,10 +44,17 @@
     "node": "24.x"
   },
   "overrides": {
-    "postcss-selector-parser": "7.1.7",
+    "postcss-selector-parser": "7.2.1",
     "fflate": "0.8.3",
     "nuxt-og-image": {
       "tailwindcss": "$tailwindcss"
-    }
+    },
+    "readdir-glob": {
+      "minimatch": "11.0.30"
+    },
+    "tailwind-config-viewer": {
+      "koa": "3.3.1"
+    },
+    "tar": "8.2.3"
   }
 }
