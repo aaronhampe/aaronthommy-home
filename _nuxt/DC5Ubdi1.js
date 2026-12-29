@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t}from"./a_Kr4MFx.js";import{E as e,_ as n,m as r,w as i,x as a}from"#entry";var o={class:`min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300`},s={class:`flex-1`},c=a({__name:`default`,setup(a){return t(`AaronThommyBanner`,{title:`aaronthommy – Guitar & Piano`,subtitle:`Clips · Covers · Compositions`,filename:`aaronthommybanner`}),(t,a)=>(i(),n(`div`,o,[r(`main`,s,[e(t.$slots,`default`)])]))}});export{c as default};
